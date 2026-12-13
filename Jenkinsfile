@@ -55,6 +55,7 @@ pipeline {
                     passwordVariable: 'DOCKER_PASS'
                 )]) {
                     bat '''
+                        set "PATH=C:\\Users\\likei\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;%PATH%"
                         docker build -t %DOCKER_USER%/simple-calculator:%BUILD_NUMBER% -t %DOCKER_USER%/simple-calculator:latest .
                         echo %DOCKER_PASS% | docker login -u %DOCKER_USER% --password-stdin
                         docker push %DOCKER_USER%/simple-calculator:%BUILD_NUMBER%
