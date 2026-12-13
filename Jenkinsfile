@@ -10,7 +10,8 @@ pipeline {
         stage('SCM Synchronization') {
             steps {
                 echo 'Pulling latest code changes from Git repository...'
-                checkout scm
+                git branch: 'main',
+                    url: 'https://github.com/LikeithTM/Simple-Calculator.git'
             }
         }
 
@@ -30,6 +31,18 @@ pipeline {
                 always {
                     echo 'Publishing Unit Test trends to Jenkins Dashboard...'
                     junit '**/target/surefire-reports/*.xml'
+                }
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube-Local') {
+                    bat '''
+                        mvn sonar:sonar ^
+                        -Dsonar.projectKey=simple-calculator ^
+                        -Dsonar.projectName="Simple Calculator"
+                    '''
                 }
             }
         }
