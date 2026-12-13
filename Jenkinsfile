@@ -6,6 +6,10 @@ pipeline {
         maven 'Maven-3.10'
     }
 
+    environment {
+        PATH = "C:\\Users\\likei\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
+    }
+
     stages {
         stage('SCM Synchronization') {
             steps {
@@ -55,9 +59,8 @@ pipeline {
                     passwordVariable: 'DOCKER_PASS'
                 )]) {
                     bat '''
-                        set "PATH=C:\\Users\\likei\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;%PATH%"
                         docker build -t %DOCKER_USER%/simple-calculator:%BUILD_NUMBER% -t %DOCKER_USER%/simple-calculator:latest .
-                        echo %DOCKER_PASS% | docker login -u %DOCKER_USER% --password-stdin
+                        echo %DOCKER_PASS%| docker login -u %DOCKER_USER% --password-stdin
                         docker push %DOCKER_USER%/simple-calculator:%BUILD_NUMBER%
                         docker push %DOCKER_USER%/simple-calculator:latest
                     '''
